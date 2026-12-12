@@ -1,0 +1,263 @@
+{
+  "DivisorIntervalTransfer.lean": {
+    "inputs": [
+      "DivisorIntervalTransfer.lean"
+    ],
+    "input_hash": "8137ab1c314c6380dc17b52ef6c1009f8b5101d68c72766ebccb00ccae0a4e41",
+    "output_hash": "f1a1863957998be370d4eab332904f2d69a8d1de94b0ceb2051f63218a586791",
+    "lines": [
+      "module\n\npublic import Mathlib.Data.Nat.Factorization.Basic\npublic import Mathlib.Data.Nat.ModEq\npublic import Mathlib.Basic.Real.Basic\npublic import Mathlib.Tactic.Linarith\n\n/- Adapted from DivisorIntervalTransfer.lean in begcdn/erdos-708,\ncommit bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f. See SOURCES.md. -/\n@[expose] public section\n",
+      [
+        4,
+        18
+      ],
+      "  simp [block, ←Finset.sum_filter, Nat.card_multiples]\n",
+      [
+        19,
+        47
+      ],
+      [
+        62,
+        63
+      ]
+    ]
+  },
+  "Dual.lean": {
+    "inputs": [
+      "CoverDuality.lean",
+      "FractionalRounding.lean"
+    ],
+    "input_hash": "e07c8c60c3b6b42fd3992df2cdcfe6ac950941e71eb41803bc339d0abf597a24",
+    "output_hash": "8030b947012170f0e7e093d474006151a72cfbcf33ab4c2a8fbc779af44a0545",
+    "lines": [
+      "module\n\npublic import Mathlib.Algebra.Order.Pi\npublic import HalfSampleHinge\npublic import Mathlib.Topology.Sion\npublic import Mathlib.Analysis.Convex.Quasiconvex\npublic import Mathlib.LinearAlgebra.Dimension.Constructions\npublic import Mathlib.LinearAlgebra.Dimension.Finite\n\n/- Adapted from CoverDuality.lean and FractionalRounding.lean in begcdn/erdos-708,\ncommit bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f. See SOURCES.md. -/\n@[expose] public section\n",
+      [
+        4,
+        6
+      ],
+      "open Finset HalfSample\n",
+      [
+        7,
+        65
+      ],
+      "    simp only [gap,v,ite_eq_left h,sub_eq_zero] at eqn\n",
+      [
+        66,
+        68
+      ],
+      "    simp only [gap,v,ite_eq_right h.not_gt,zero_mul,zero_sub,neg_eq_zero,mul_eq_zero] at eqn\n",
+      [
+        69,
+        83
+      ],
+      "      (∀ k ∈ I, y k ≠ 1 → (∑ p ∈ P, t p*v k p) ≤ 1) ∧\n",
+      [
+        83,
+        142
+      ],
+      "  constructor\n  · intro k hk ne\n    change W k ≤ 1\n    by_contra! h\n    exact ne ((primal k hk).1 (by linarith only [h,wle k]))\n",
+      [
+        142,
+        152
+      ],
+      [
+        192,
+        194
+      ],
+      "\n",
+      [
+        197,
+        202
+      ],
+      "/-- Dependent valuation columns allow a perturbation which does not increase\n",
+      [
+        203,
+        204
+      ],
+      "theorem direction (I P : Finset ℕ) (v : ℕ → ℕ → ℝ) (many : P.card < I.card) :\n",
+      [
+        205,
+        228
+      ],
+      "theorem endpoint (I : Finset ℕ) (y g : ℕ → ℝ)\n",
+      [
+        229,
+        259
+      ],
+      [
+        299,
+        301
+      ]
+    ]
+  },
+  "HalfCertificateCoefficients.lean": {
+    "inputs": [
+      "HalfCertificateCoefficients.lean"
+    ],
+    "input_hash": "b8d238f2d7e6b37639890d99ecc1ab93b9f26acfb5f155ae260c2e189bf0d4e6",
+    "output_hash": "f89e6287413edc4ae7da383605a52e153a4e69f9c0b574a1ef0de1b1665599a7",
+    "lines": [
+      "module\n\npublic import HalfRowCoefficients\npublic import HalfSampleCertificate\n\n/- Adapted from HalfCertificateCoefficients.lean in begcdn/erdos-708,\ncommit bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f. See SOURCES.md. -/\n@[expose] public section\n",
+      [
+        2,
+        50
+      ],
+      [
+        126,
+        127
+      ]
+    ]
+  },
+  "HalfDivisorSieve.lean": {
+    "inputs": [
+      "HalfDivisorSieve.lean"
+    ],
+    "input_hash": "6952dd82a7bdec91e6f27ecacb6b6ba6f5a7e66b3a590bc08b1fd3d2bf7a6d7d",
+    "output_hash": "1367ee77f1260cd9c5cfa0f3a807e733b261039e7e8d4d7b6188bbe75be4935a",
+    "lines": [
+      "module\n\npublic import Mathlib.Data.Nat.Basic\n\n/- Adapted from HalfDivisorSieve.lean in begcdn/erdos-708,\ncommit bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f. See SOURCES.md. -/\n@[expose] public section\n",
+      [
+        1,
+        92
+      ],
+      "      simp [bounds, fit, hs]; omega\n",
+      [
+        93,
+        94
+      ],
+      [
+        97,
+        98
+      ]
+    ]
+  },
+  "HalfRowCoefficients.lean": {
+    "inputs": [
+      "HalfRowCoefficients.lean"
+    ],
+    "input_hash": "77e0c8341e676a54be08212cef39f5a44e2934a612a25a1ebdb8468931e4a1fa",
+    "output_hash": "c1f148b88fac2dd8a3e56e00f35ed128e3a6d9c2292efead851bfc1b94c02c72",
+    "lines": [
+      "module\n\npublic import HalfSampleRows\npublic import HalfSieveCoefficients\n\n/- Adapted from HalfRowCoefficients.lean in begcdn/erdos-708,\ncommit bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f. See SOURCES.md. -/\n@[expose] public section\n",
+      [
+        2,
+        21
+      ],
+      "    cases t <;> simp only [expand, ih]\n    ring\n",
+      [
+        22,
+        31
+      ],
+      "    cases t <;> simp only [sample, ih]\n    ring\n",
+      [
+        32,
+        57
+      ],
+      "    cases t <;> simp only [expand,eval,ih]\n    push_cast\n    ring\n",
+      [
+        58,
+        73
+      ],
+      [
+        99,
+        100
+      ]
+    ]
+  },
+  "HalfSampleCertificate.lean": {
+    "inputs": [
+      "HalfSampleCertificate.lean"
+    ],
+    "input_hash": "2b98cbf73c88e77e0c9df00e99e51b7ab1195e4af2a7656d4fea25271a3f547c",
+    "output_hash": "9120e72d902d813208754b83809fad9b2737245c9e4cc45fb4990a349487b38b",
+    "lines": [
+      "module\n\npublic import HalfSampleRows\n\n/- Adapted from HalfSampleCertificate.lean in begcdn/erdos-708,\ncommit bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f. See SOURCES.md. -/\n@[expose] public section\n",
+      [
+        1,
+        115
+      ],
+      "  | nil => simp [avg,hinge]\n",
+      [
+        116,
+        181
+      ],
+      [
+        229,
+        230
+      ]
+    ]
+  },
+  "HalfSampleHinge.lean": {
+    "inputs": [
+      "HalfSampleHinge.lean"
+    ],
+    "input_hash": "f334c39127a91fa32847c25722641c5c5a0c46f9920721c63d50e9c25385010b",
+    "output_hash": "9ed487ef9925df279e7287a7759c394f05dc4f6b53aca33d3516b6cbe35d7c03",
+    "lines": [
+      "module\n\npublic import Mathlib.Basic.Real.Basic\npublic import Mathlib.Tactic.Linarith\npublic import Mathlib.Tactic.Ring\n\n/- Adapted from HalfSampleHinge.lean in begcdn/erdos-708,\ncommit bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f. See SOURCES.md. -/\n@[expose] public section\n",
+      [
+        3,
+        10
+      ],
+      [
+        24,
+        29
+      ],
+      [
+        83,
+        84
+      ]
+    ]
+  },
+  "HalfSampleRows.lean": {
+    "inputs": [
+      "HalfSampleRows.lean"
+    ],
+    "input_hash": "9b508f1848e88c110a3b9802c49a1b96d6571a96e3871771743e3cdfac306b64",
+    "output_hash": "528fb2aa1db6396ac77dc83e535943b159c7d5b35799901ab4918b4e63f47baf",
+    "lines": [
+      "module\n\npublic import HalfSampleHinge\npublic import HalfDivisorSieve\n\n/- Adapted from HalfSampleRows.lean in begcdn/erdos-708,\ncommit bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f. See SOURCES.md. -/\n@[expose] public section\n",
+      [
+        2,
+        99
+      ],
+      "  simp only [multiplier, ite_eq_left fit]\n",
+      [
+        100,
+        115
+      ],
+      [
+        118,
+        119
+      ]
+    ]
+  },
+  "HalfSieveCoefficients.lean": {
+    "inputs": [
+      "HalfSieveCoefficients.lean"
+    ],
+    "input_hash": "64ae80960a307563d607d79a8475d81fa4ae7c41e44afd1b1f103bedc9bc7688",
+    "output_hash": "5aade5447e96d5b9fa37832ec9088fd72bc7ef1acdcf0f1e6c88fbeff22230e9",
+    "lines": [
+      "module\n\npublic import HalfDivisorSieve\n\n/- Adapted from HalfSieveCoefficients.lean in begcdn/erdos-708,\ncommit bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f. See SOURCES.md. -/\n@[expose] public section\n",
+      [
+        1,
+        62
+      ],
+      "    cases b <;> simp only [eval,ih]\n    omega\n",
+      [
+        63,
+        74
+      ],
+      "      simp [eval,coef,bounds,h,eval_zero,eval_neg,hs.1,hs.2,ht.1,ht.2]\n    omega\n",
+      [
+        75,
+        76
+      ],
+      [
+        79,
+        80
+      ]
+    ]
+  }
+}

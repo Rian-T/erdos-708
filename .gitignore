@@ -1,0 +1,22 @@
+.lake/
+__pycache__/
+*.pyc
+.DS_Store
+*.olean
+*.aux
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex*
+
+# Rebuilt from pinned upstream sources by formal/restore.py
+/formal/DivisorIntervalTransfer.lean
+/formal/Dual.lean
+/formal/HalfCertificateCoefficients.lean
+/formal/HalfDivisorSieve.lean
+/formal/HalfRowCoefficients.lean
+/formal/HalfSampleCertificate.lean
+/formal/HalfSampleHinge.lean
+/formal/HalfSampleRows.lean
+/formal/HalfSieveCoefficients.lean

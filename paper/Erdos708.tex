@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,libertinus,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{123E59}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={A 2n bound for the Erdos-Suranyi interval product problem}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Erdős--Surányi interval products}
+\fancyhead[R]{\small\color{ink}Problem 708\quad /\quad 12 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newcommand{\tightlist}{}
+\renewcommand{\section}[1]{\par{\Large\bfseries\color{ink}#1\par}\smallskip}
+\renewcommand{\subsection}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\begin{document}
+\section{\texorpdfstring{A \(2n\) bound for the Erdős--Surányi interval
+product
+problem}{A 2n bound for the Erdős--Surányi interval product problem}}
+
+\emph{12 December 2026 · AI-generated manuscript for review}
+
+\textbf{Abstract.} A set of \(n\) distinct positive integers at most
+\(X\) has its product dividing the product of at most \(2n\) distinct
+elements of any interval of \(X\) consecutive integers. The proof uses a
+signed divisor sum. A parity argument pays for negative coefficients,
+and a multiset identity transfers the estimate to arbitrary valuations.
+Two quantitative margins pay for a prescribed set of sites and for
+rounding a fractional cover. The accompanying Lean project proves the
+result for all \(n\).
+
+\textbf{1. Statement and comparison.}
+
+\textbf{Theorem.} Let \(X\) be a nonnegative integer,
+\(A\subseteq[1,X]\cap\mathbb Z\), \(n=|A|\), and \(I\) an interval of
+\(X\) consecutive integers. There is a set \(B\subseteq I\) with \[
+ |B|\le 2n,\qquad \prod_{a\in A}a\ \mid\ \prod_{b\in B}b .
+\] For \(A=\varnothing\) take \(B=\varnothing\). Otherwise a zero in
+\(I\) suffices by itself. Reflection treats an entirely negative
+interval. Henceforth write \(I=\{s+1,\ldots,s+X\}\) with \(s\ge0\).
+
+For nonempty \(A\) in \href{https://www.erdosproblems.com/708}{problem
+708}, take \(X=\max A\) with all \(a\ge2\). The function \(g(n)\) is the
+least uniform \textbf{upper bound} on the size of the selected set. Thus
+\(g(n)\le2n\). The distinction matters because \(A=\{2,\ldots,n+1\}\)
+gives an interval with only \(n+1\) sites. Requiring exactly the same
+number of sites for every input would change the question.
+
+\textbf{Background.} Erdős and Surányi {[}1{]} obtained the asymptotic
+lower bound. Erdős {[}2{]} asked in particular for the strict bound
+\((2+\varepsilon)n\) for all sufficiently large \(n\). We use the
+weighted covering perspective of {[}3,4{]} and adapt the half-sample
+sieve in the earlier Lean proof {[}5{]} of the asymptotic upper bound.
+Tripodo {[}6{]} also gives a Lean proof of the uniform bound. A draft by
+DenisUkranian {[}7{]} proposes \(2n-1\) for \(n\ge1\).
+
+\textbf{The comparison.} Let \(P\) be any finite set of primes. Give
+each \(p\in P\) a price \(0\le z_p\le1\), extending by zero elsewhere.
+For positive integers put \[
+ W(x)=\sum_{p\in P}z_p\nu_p(x),\quad H(u)=\max(u-1,0),\quad D(u)=\min(1,H(u)).
+\] Here \(\nu_p\) is the usual exponent of \(p\). We will construct
+functions \(S,T\) of positive integers, for these prices, satisfying \[
+ \sum_{a\in A}W(a)-\sum_{b\in I}H(W(b))
+ \le 2n-\sum_{a\in A}S(a)-\tfrac12\sum_{b\in I}T(b). \tag{1}
+\] We will also have \(S(x)\ge\max(2-W(x),0)\), \(0\le T(x)\le1\), and,
+for every prime \(p\), \[
+ T(x)\le T(px),\qquad S(px)+T(x)\ge1-z_p. \tag{2}
+\] \textbf{Why the margins matter.} Without \(S\) and \(T\), (1) would
+bound the cost of a fractional cover by \(2n\). Rounding that cover can
+add sites. We will associate each row \(p\) with a distinct source and
+one or two distinct target sites, or handle it by a forced cofactor. The
+margins for a matched row will pay \(1-z_p\). This is precisely the
+charge needed to round a positive integer demand at price \(z_p\).
+
+Sections 2--4 prove (1) and (2). Sections 5--6 use them to obtain \(B\).
+
+\newpage
+
+\subsection{2. A random multiset and its divisor identity}
+
+For each integer \(x\ge1\) let \(M_x\) be a random multiset. For \(x=1\)
+it is empty. Otherwise choose a prime divisor \(p\) and let
+\(e=\nu_p(x)\). Draw \(i\) uniformly from \(1,\ldots,e\) and adjoin
+\(p^i\) to an independent draw of \(M_{x/p^i}\). Its product is always
+\(x\). The law is independent of which prime we expose first. Indeed, by
+induction on \(x\), two distinct choices \(p,q\) can be exposed in
+either order. The second exponent is unchanged, and the two finite
+averages commute. Write \(E_x f=\mathbb E f(M_x)\).
+
+For a real-valued function \(f\) on multisets write
+\(Zf(M)=\sum_{N\subseteq M} f(N)\), summing over subsets of
+\textbf{positions}, so equal entries retain their binomial
+multiplicities. Then \[
+ E_x Zf=\sum_{d\mid x} E_d f. \tag{3}
+\] This holds for \(x=1\). Multiply the left side by \(e\) and split the
+subsets according to whether the new entry \(p^i\) is selected. By
+induction the result is \[
+ \sum_{i=1}^{e}\sum_{b\mid x/p^i}\big(E_b f + E_b f_i\big),
+ \qquad f_i(M)=f(M\cup\{p^i\}),
+\] where multiset union adds multiplicities. At \(d\mid x\), the first
+terms with \(b=d\) give \(\nu_p(x/d)E_d f\). The second terms with
+\(p^i b=d\) give \(\nu_p(d)E_d f\) by exposing \(p\) first at \(d\),
+with zero contribution if \(p\nmid d\). This proves (3).
+
+\textbf{Example.} At \(x=4\), the multisets \(\{4\}\) and \(\{2,2\}\)
+each have probability \(1/2\). Consequently \[
+ E_4 Zf=f(\varnothing)+f(\{2\})+\tfrac12 f(\{4\})+\tfrac12 f(\{2,2\}).
+\] The two ways to select a single 2 in the second outcome give exactly
+the coefficient of \(E_2 f\). They illustrate why simply summing over
+distinct submultisets would fail.
+
+\textbf{Coupling.} The law at \(px\) can also be generated by adjoining
+a singleton \(p\) to \(M_x\) with probability \(1/(e+1)\) and otherwise
+replacing the distinguished \(p^i\) in the preceding construction of
+\(M_x\) by \(p^{i+1}\). In the second case expose \(p\) first at \(x\).
+The lengths \(1,\ldots,e+1\) are equiprobable with precisely the correct
+remaining law. The first case alone applies when \(e=0\).
+
+Set \(w(q)=\min(1,W(q))\) and \(Y(M)=\sum_{q\in M}w(q)\). Since \(W\) is
+completely additive, \(Y(M_x)\le W(x)\). If the inequality is strict
+then \(Y(M_x)\ge1\) because at least one entry has been capped. Hence \[
+ H(W(x))=H(Y(M_x))+W(x)-Y(M_x). \tag{4}
+\] Define \(S(x)=E_x(2-Y)_+\) and \(T(x)=E_x D(Y)\), with
+\(v_+=\max(v,0)\). These have the stated pointwise bounds. Under the
+coupling \(Y\) increases by an amount between \(0\) and \(z_p\), so
+\(T\) is increasing for divisibility. For \(u\ge0\) and \(0\le z\le1\),
+\((2-u-z)_++D(u)\ge1-z\). Applying this inequality before averaging
+gives (2).
+
+To use (3), we next construct a coefficient function on multisets. It
+must give the same coefficient for a selected multiset regardless of the
+positions omitted from its ambient list.
+
+\newpage
+
+\subsection{3. A sieve with compensation for its top coefficient}
+
+Fix a list of positions of positive integer sizes \(q_i\), in
+nonincreasing order, and weights \(w_i=w(q_i)\). For a set \(R\) of
+positions put \(Q_R=\prod_{i\in R}q_i\), \(w_R=\sum_{i\in R}w_i\) and
+\(x_R=\prod_{i\in R}x_i\). Write \([R]\) for evaluation at its indicator
+and \([x_R]\) for coefficient extraction. Following {[}5{]}, define two
+multilinear polynomials \(L_m(J),U_m(J)\) for a sublist \(J\) and
+integer \(m\ge1\). Both equal 1 on the empty list. With first position
+\(i\) and tail \(J'\), if \(mq_i\le X\) use \[
+ L_m(J)=L_m(J')-\tfrac12 x_i U_{mq_i}(J'),\quad
+ U_m(J)=U_m(J')-\tfrac12 x_i L_{mq_i}(J').
+\] If \(mq_i>X\), use \(L_m(J)=0\) and \(U_m(J)=U_m(J')\).
+
+For \(R\subseteq J\), induction gives
+\(L_m(J)[R]\le 2^{-|R|}\le U_m(J)[R]\). The subtracted term uses the
+opposite bound. If a size is too large, skipping it in the upper bound
+can only increase the reference value. Both bounds are exact if
+\(mQ_R\max_{i\in J}q_i\le X\) (empty maximum 1), since all recursive
+calls with nonzero multipliers retain this reserve.
+
+If only \(mQ_R\le X\), the normalized lower value \(2^{|R|}L_m(J)[R]\)
+is nonnegative, and the normalized upper value is at most 2. An inactive
+first position can be skipped unless the lower bound is set to zero. At
+an active first position the term on the unmodified tail is exact, since
+the omitted size dominates the tail. Each normalized value is therefore
+2 minus the opposite normalized value at \(mq_i\) on the tail, proving
+the claim by induction.
+
+Every nonzero coefficient at \(x_R\) is \((-1/2)^{|R|}\) by recursion.
+Consequently the normalized evaluation and normalized top coefficient
+are integers of the same parity, since every proper submonomial
+contributes an even integer. When \(mQ_R\le X\), the former integer is
+nonnegative and the latter at least \(-1\). Thus \[
+ L_m(J)[R]+[x_R]L_m(J)\ge0\qquad(mQ_R\le X). \tag{5}
+\] For \(h\ge0\) put \[
+ B_{m,h}(J)=\sum_{S\subseteq J,\ mQ_S\le X}
+ 2^{-|S|}x_S h(w_S)L_{mQ_S}(J\setminus S).
+\] For a fixed \(R\), only \(S\subseteq R\) can contribute to the
+evaluation. Each such contribution is at most \(2^{-|R|}h(w_S)\) by the
+preceding sieve bound on \(R\setminus S\). The coefficient of \(x_R\) in
+this summand is \[
+  2^{-|S|}h(w_S)[x_{R\setminus S}]L_{mQ_S}(J\setminus S).
+\] Thus the evaluation of the row at \(R\) is at most
+\(A_R h=2^{-|R|}\sum_{S\subseteq R}h(w_S)\), with equality under the
+reserve condition above. If \(mQ_R\le X\), it is nonnegative and remains
+so after adding its coefficient at \(x_R\), by (5) term by term. Its
+coefficients at \(x_R\) vanish if \(mQ_R>X\) since each selected factor
+in the lower sieve must pass the size test.
+
+\newpage
+
+\subsection{4. Two margins and translation}
+
+Write \(\Delta_i h(t)=h(t+w_i)-h(t)\) and let \(J_j\) be the list after
+position \(j\). Form \[
+ C=\tfrac12\sum_{i<j} x_i x_j B_{q_iq_j,\Delta_i\Delta_j H}(J_j).
+\] The mixed differences are nonnegative by convexity. For any active
+set \(R\), replacing the rows by their upper bounds gives \(2A_R H\).
+Indeed, peeling off the first active position \(i\) adds
+\(A_{R\setminus\{i\}}\Delta_i H\) to twice the remaining average.
+Peeling the later positions from this difference gives the displayed
+pairs since \(\Delta_i H(0)=0\).
+
+For \(u=w_R\) one has \(2A_R H\le H(u)-D(u)/2\). For \(u\le1\) this is
+immediate. For \(1\le u\le2\), convexity in the weights at fixed total
+lets us maximize at a vertex of the sliced unit cube. At most one
+coordinate is strictly interior, since two could be perturbed
+oppositely. The extremal weights are \(1,u-1\) and zeros, giving
+\((u-1)/2\). Above total 2, each increase of a weight by \(h\) increases
+twice the average by at most \(h\), since it affects half the subsets.
+
+Suppose \(Q_R\le X\) and \(|R|\ge2\). Only the row of the first two
+active positions \(i,j\) can contribute to \([x_R]C\). Every other
+active row has the reserve supplied by an earlier omitted active size
+and is exact. With \(V=R\setminus\{i,j\}\), deleting the ideal first row
+leaves \[
+ 2A_R H-\tfrac12 A_V\Delta_i\Delta_j H
+ =A_V\big(H(\cdot+w_i)+H(\cdot+w_j)\big)\ge(u-2)_+ ,
+\] since the mean sampled weight on \(V\) is \(w_V/2\). By (5) the
+actual first row is nonnegative both before and after adding its top
+coefficient. Thus \[
+ C[R]\ge (u-2)_++\max(-[x_R]C,0) \qquad(Q_R\le X).
+\] For fewer than two active positions both sides vanish.
+
+\textbf{Making coefficients intrinsic.} Sort the entries of \(M\) by
+size and follow each with a permanently inactive copy of the same size.
+Define \(c_0(M)\) as the coefficient of all active positions in this
+list. To compute a coefficient, delete skipped original positions along
+with their guards. Before the second selected position, skips do not
+affect its pair. After it, each skipped run follows an inactive guard of
+at least those sizes. In either sieve state a failed test there either
+kills the lower coefficient or leaves the upper state unchanged. A
+passed test guarantees that all smaller consecutive skips also pass.
+This remains true in each row summand since selected positions removed
+from the sieve leave their guards. Thus \(C[R]=Zc_0(M)\) for the full
+active set.
+
+Add to \(c_0\) the singleton coefficient \(W(q)-w(q)\) on \(\{q\}\),
+obtaining \(c\). Write \(b_d=E_d c\) and
+\(F(x)=E_x Zc=\sum_{d\mid x}b_d\). By (4) and the two row bounds, \[
+ F(x)\le H(W(x))-T(x)/2,\quad
+ F(a)\ge W(a)-2+S(a)+(-b_a)_+\quad(a\le X).
+\] Indeed the singleton additions sum to \(W(x)-Y\), and adding them can
+only decrease the negative part of a coefficient. On the source side use
+\((Y-2)_+=Y-2+(2-Y)_+\). Averaging a negative part dominates the
+negative part of the mean. For \(d>X\), \(b_d\ge0\). Every divisor has
+zero or one extra multiple in \(I\) compared with \([1,X]\). By (3), \[
+ \sum_{x\in I}F(x)\ge\sum_{a=1}^X F(a)-\sum_{d=1}^X(-b_d)_+.
+\] The source bounds cover the full loss. Summing and dropping
+\(W(a)-2+S(a)\ge0\) outside \(A\) proves (1).
+
+\newpage
+
+\subsection{5. Matching and the cost of forced sites}
+
+Let \(M\) now denote the primes up to \(X\), and \(N(U)\) the elements
+of \(A\) divisible by at least one prime of \(U\). Choose
+\(U\subseteq M\) maximizing \(|U|-|N(U)|\). Put \(L=N(U)\) and
+\(P=M\setminus U\). Hall's theorem gives two matchings.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(D\subseteq P\), applying maximality to \(U\cup D\) gives
+  \(|N(D)\setminus L|\ge|D|\). Thus we can match all of \(P\) into
+  \(A\setminus L\).
+\item
+  For \(D\subseteq L\), let \(V\) be the neighbors of \(D\) in \(U\).
+  Then \(N(U\setminus V)\subseteq L\setminus D\), so maximality gives
+  \(|V|\ge|D|\). Match all of \(L\) into \(U\), and denote the image by
+  \(Q\).
+\end{itemize}
+
+The result is a family of distinct \(a_p\in A\) indexed by
+\(p\in P\cup Q\), with \(p\mid a_p\), and \(L=\{a_q:q\in Q\}\). Put
+\(r_p=a_p/p\). Assign two distinct multiples of \(r_p\) in \(I\) to each
+matched prime, except that 2 gets only one if present. All assigned
+sites must be distinct. Give 2 request number 1, and odd \(p\) the
+request numbers \(p-1,p\). These numbers are distinct. In increasing
+order, every request can be filled since at least
+\(\lfloor X/r_p\rfloor\ge p\) sites qualify. Denote one assigned site at
+each prime by \(f_p\). Force only \(R=\{f_q:q\in Q\}\).
+
+For \(p\in P\) require total valuation \(d_p=\sum_{a\in A}\nu_p(a)\).
+Minimize \(\sum_{b\in I}y_b\) with \(0\le y_b\le1\), \(y_b=1\) on \(R\),
+and \(\sum_b y_b\nu_p(b)\ge d_p\). Taking all sites works because
+\(\prod A\mid X!\mid\prod I\), the last divisibility following from the
+binomial coefficient. Finite linear programming duality gives optimal
+prices \(z_p\ge0\) with optimum \[
+ \lambda=\sum_A W(a)-\sum_I H(W(b))+\sum_R (1-W(b))_+ . \tag{6}
+\] Indeed, a free site minimizes \((1-W(b))y_b\) over the unit interval,
+contributing \(-H(W(b))\). On a forced site the contribution is
+\(1-W(b)\), giving exactly the correction in (6). Capping a price above
+1 at 1 leaves the last term unchanged, and the decrease of the hinge sum
+covers the decrease in revenue by feasibility of all sites. Use these
+capped optimal prices in (1).
+
+Pair each \(S(a_p)\) with half the \(T\)-values of its assigned sites.
+Together the site contributions dominate \(T(r_p)\) by (2), except for
+one possible loss of \(1/2\). For \(p\in P\), (2) pays \(1-z_p\). For
+\(q\in Q\), \(z_q=0\) and \(W(f_q)\ge W(r_q)=W(a_q)\). Thus
+\(S(a_q)+T(r_q)\) pays at least \(1+(1-W(f_q))_+\), by (2) if
+\(W(f_q)\ge1\) and by \(S(a_q)\ge2-W(a_q)\) otherwise. Each source and
+each assigned site is charged at most once. Explicitly, \[
+ \sum_A S(a)+\tfrac12\sum_I T(b)\ge
+ \sum_{p\in P}(1-z_p)+|Q|+\sum_R (1-W(b))_+-\tfrac12 .
+\] Substitution in (6) yields \[
+ \lambda\le2n-|Q|-\sum_{p\in P}(1-z_p)+1/2. \tag{7}
+\]
+
+\newpage
+
+\subsection{6. Integral rounding and completion}
+
+Fix optimal primal and dual solutions. At every site with \(y_b<1\),
+complementary slackness gives \(W(b)\le1\). In Lean the dual pair comes
+from a compact minimax argument, with the site implication established
+directly.
+
+Keep all full sites and remove them from consideration, subtracting
+their contributions from the integer demands. On the remaining set
+\(J\), let \(P'\) be the rows with strictly positive residual demand. If
+\(|J|>|P'|\), there is a nonzero direction on \(J\) preserving all these
+row sums. Choose its sign to make the cost nonincreasing and move to the
+first coordinate endpoint. If an endpoint already exists, process it
+before making any move. Remove the endpoint, keeping it if full and
+updating the demands. Rows with nonpositive demand remain satisfied by
+nonnegativity. The condition \(W(b)\le1\) persists on all remaining
+sites. Each step removes a site.
+
+Whenever \(|J|\le|P'|\), take all of \(J\). Each positive residual
+demand is at least 1, so \[
+ \sum_{p\in P'}z_p\le\sum_{b\in J}y_b\sum_{p\in P'}z_p\nu_p(b)
+ \le\sum_{b\in J}y_b.
+\] The extra cost is at most
+\(\sum_{p\in P'}(1-z_p)\le\sum_{p\in P}(1-z_p)\). This also covers the
+empty terminal set. By (7) the resulting set \(B_0\) contains \(R\),
+covers \(P\), and has size at most \(2n-|Q|+1/2\), hence at most
+\(2n-|Q|\).
+
+For \(p\in U\), all sources contributing to its demand lie in \(L\). The
+product of the forced sites is divisible by \(\prod_{q\in Q}(a_q/q)\).
+Thus \(B_0\) falls short by at most one unit for each \(p\in Q\) and
+none for \(p\in U\setminus Q\). For each deficit there is a multiple of
+that prime outside \(B_0\), since the full interval covers every demand.
+Add one such site per deficit, taking a union to allow coincidences.
+This gives the required \(B\). \(\square\)
+
+\textbf{Provenance.} GPT Astra 6.3 in OpenAI Codex developed the
+argument. AI systems produced the Lean proof and this text. The
+\href{https://github.com/Rian-T/erdos-708/blob/main/formal/SOURCES.md}{project
+credits} detail the adaptations from {[}5{]}, earlier work and local
+checks. No human mathematical review is claimed.
+
+\textbf{References}
+
+{[}1{]} P. Erdős and J. Surányi.
+\href{https://www.renyi.hu/~p_erdos/1959-07.pdf}{Megjegyzések egy
+versenyfeladathoz}. Matematikai Lapok \textbf{10} (1959), 39--48.
+
+{[}2{]} P. Erdős. \href{https://doi.org/10.46298/hrj.1992.125}{Some of
+my forgotten problems in number theory}. Hardy--Ramanujan Journal
+\textbf{15} (1992), 34--50, especially pp.~34--35.
+
+{[}3{]} Haoyu Chen.
+\href{https://github.com/chy4pro/erdos-708-explicit-upper-bounds}{Explicit
+upper bounds for the Erdős--Surányi function}. Preprint, 2026.
+
+{[}4{]} C. Bergström.
+\href{https://doi.org/10.5281/zenodo.24342717}{Whole-Cofactor Peeling,
+Extreme-Point LP Rank Rounding, and Shifted-Interval Hinge Duality for
+Erdős Problem 708}. Preprint, 2026.
+
+{[}5{]} begcdn.
+\href{https://github.com/begcdn/erdos-708/tree/bb2a4ae9851a5fb7dca7388cc872395f7dbbe42f}{An
+asymptotic upper bound for the Erdős--Surányi function}. Lean
+repository, revision bb2a4ae, 2026.
+
+{[}6{]} John Tripodo.
+\href{https://github.com/jjtripodo-lgtm/erdos-708-unrestricted/tree/4d3cbb35f8f42a0c0bc2720d5f7fafd251a838aa}{Two
+sites per input: a uniform bound for the Erdős--Surányi divisibility
+problem}. Manuscript and Lean code, 12 December 2026.
+
+{[}7{]} DenisUkranian.
+\href{https://github.com/DenisUkranian/erdos-708-research/tree/312cc19f871f36a9d379fa8df360a399ad61457c/research/integral_bound_2026_12_12}{Candidate
+proof of the exact bound}. Draft and partial Lean verification, 12
+December 2026.
+\end{document}

@@ -1,0 +1,41 @@
+name = "interval708"
+version = "1.0.0"
+defaultTargets = ["Proof"]
+
+[leanOptions]
+autoImplicit = false
+maxHeartbeats = 1800000
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc1"
+
+[[lean_lib]]
+name = "Proof"
+roots = [
+  "Closing",
+  "Compare",
+  "Convolution",
+  "Cover",
+  "Cycles",
+  "DivisorIntervalTransfer",
+  "Dual",
+  "Erdos708",
+  "Growth",
+  "Guard",
+  "HalfCertificateCoefficients",
+  "HalfDivisorSieve",
+  "HalfRowCoefficients",
+  "HalfSample",
+  "HalfSampleCertificate",
+  "HalfSampleHinge",
+  "HalfSampleRows",
+  "HalfSieveCoefficients",
+  "Interval",
+  "Matching",
+  "Paid",
+  "Repair",
+  "Rounding",
+  "Sites",
+]

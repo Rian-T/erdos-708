@@ -1,0 +1,72 @@
+Local verification on 12 December 2026, macOS arm64
+Lean 4.37.0-rc1, commit 0b77e12952ad39077d80d8bd6b66d601f225c321
+Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8
+
+restore.py fetched the pinned upstream commit from GitHub. All 31 SHA-256 checks passed.
+All 24 project modules were built from sources in a new directory.
+The existing pinned Mathlib dependency cache was reused.
+The statement tests are separate from the proof modules.
+Six checkers ran in sequence on the same local export.
+The Linux-only bwrap sandbox was not used. These are local results.
+Absolute paths and timing details of external checkers are omitted.
+
++ lake --wfail build
+✔ [3847/3895] Built HalfDivisorSieve (1.2s)
+✔ [3849/3895] Built HalfSieveCoefficients (438ms)
+✔ [3851/3895] Built HalfSampleHinge (2.0s)
+✔ [3853/3895] Built Closing (2.3s)
+✔ [3855/3895] Built DivisorIntervalTransfer (2.2s)
+✔ [3857/3895] Built HalfSample (2.5s)
+✔ [3859/3895] Built HalfSampleRows (711ms)
+✔ [3861/3895] Built Cycles (720ms)
+✔ [3863/3895] Built HalfRowCoefficients (766ms)
+✔ [3865/3895] Built HalfSampleCertificate (933ms)
+✔ [3867/3895] Built Convolution (779ms)
+✔ [3869/3895] Built Dual (1.9s)
+✔ [3871/3895] Built HalfCertificateCoefficients (580ms)
+✔ [3873/3895] Built Rounding (934ms)
+✔ [3875/3895] Built Paid (816ms)
+✔ [3877/3895] Built Guard (688ms)
+✔ [3879/3895] Built Compare (806ms)
+✔ [3881/3895] Built Interval (690ms)
+✔ [3883/3895] Built Growth (650ms)
+✔ [3885/3895] Built Matching (706ms)
+✔ [3887/3895] Built Sites (675ms)
+✔ [3889/3895] Built Repair (657ms)
+✔ [3891/3895] Built Cover (870ms)
+✔ [3893/3895] Built Erdos708 (750ms)
+Build completed successfully (3895 jobs).
++ lake env lean -DautoImplicit=false -DwarningAsError=true tests/Statement.lean
+'erdos708' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos708_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos708_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.erdos_708.variants.two_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos708.erdos_708' depends on axioms: [propext, Classical.choice, Quot.sound]
++ lean --print-prefix
++ lake env leanexport Erdos708 -- erdos708 erdos708_int erdos708_eps Erdos708.attained Erdos708.erdos_708.variants.two_n Erdos708.erdos_708
+Export contains all requested theorems and exactly the expected axioms.
+Lean default kernel accepts the solution
+PASS leanchecker
+Lean default kernel accepts the solution
+PASS leanchecker-paranoid
+checked 20163 declarations
+PASS lean4lean
+PASS nanoda_bin
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 20166 declarations (--verified)
+PASS con-leche
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 20166 declarations (--verified)
+PASS con-ron
+
++ python3 tests/compare_fc.py
+Git blob matches PR 8104 at 6933d7724cac36e49cf9d49e8863f6652ed52c00
+PASS Pinned708
+PASS Compare708
+PASS negative control. Replacing 2*n with n is rejected.
+
++ python3 tests/small_cases.py
+PASS 1 positive and 4 negative controls
+PASS 26598 tuples: all X=0..9, all subsets of 1..X, starts -10..15
+Two methods agree on each minimum and each witness passes the direct test.
